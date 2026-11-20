@@ -227,7 +227,10 @@ dump_stack_symbols_to_error_fds(void)
 
 /* The signals that we want our backtrace handler to trap */
 static int trap_signals[] = { SIGSEGV, SIGILL, SIGFPE, SIGBUS, SIGSYS,
-  SIGIO, -1 };
+#ifdef SIGIO
+  SIGIO,
+#endif
+  -1 };
 
 /** Install signal handlers as needed so that when we crash, we produce a
  * useful stack trace. Return 0 on success, -errno on failure. */
