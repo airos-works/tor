@@ -33,6 +33,10 @@
 #include "test/test.h"
 #include "test/log_test_helpers.h"
 
+#ifndef IFF_RUNNING
+#define IFF_RUNNING IFF_LINK
+#endif
+
 /** Return 1 iff <b>sockaddr1</b> and <b>sockaddr2</b> represent
  * the same IP address and port combination. Otherwise, return 0.
  */
